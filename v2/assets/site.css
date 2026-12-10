@@ -193,16 +193,16 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 .about-ph{aspect-ratio:21/9;margin-top:clamp(40px,5vw,72px)}
 @media (max-width:680px){.about-ph{aspect-ratio:4/3}}
 .about-ph .ph{height:100%}
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(56px,7vw,96px)}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(56px,7vw,96px)}
+@media (min-width:861px){.team .tcard{flex-direction:row}.team .tcard .ph{width:44%;flex:none}.team .tcard-b{justify-content:flex-end;padding:28px}}
+.photo-credit{margin:20px 0 0;color:var(--ink3);font-size:14px}
 @media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
 .tcard{background:var(--s1);border:1px solid var(--line);display:flex;flex-direction:column}
 .tcard .ph{aspect-ratio:4/5}
-@media (max-width:860px){.tcard .ph{aspect-ratio:1}}
+@media (max-width:860px){.tcard .ph{aspect-ratio:4/5;max-height:70svh}}
 .tcard-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tcard-b p{margin:0;color:var(--ink2);font-size:16px}
 .tcard-b .link{margin-top:auto;padding-top:10px}
-.tcard.credit{justify-content:flex-end;background:transparent;border-style:dashed}
-.tcard.credit .tcard-b{flex:0}
 
 /* ---------- home: join / contact ---------- */
 .join{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,3vw,40px);align-items:stretch}

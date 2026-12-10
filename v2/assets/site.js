@@ -31,7 +31,11 @@
 
   /* covers that fail to load show a type tile instead of a broken image */
   const markNoImg = (img) => img.closest(".cov") && img.closest(".cov").classList.add("noimg");
-  const failed = (img) => { if (img.closest(".cov")) markNoImg(img); else img.style.visibility = "hidden"; };
+  const failed = (img) => {
+    const fb = img.dataset.fallback;
+    if (fb && !img.dataset.fellBack) { img.dataset.fellBack = "1"; img.src = fb; return; }
+    if (img.closest(".cov")) markNoImg(img); else img.style.visibility = "hidden";
+  };
   document.querySelectorAll("img").forEach((img) => {
     if (img.complete && img.naturalWidth === 0 && img.getAttribute("src") && img.loading !== "lazy") failed(img);
     img.addEventListener("error", () => failed(img));
