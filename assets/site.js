@@ -144,7 +144,7 @@
 
   /* email shown as text, put together here so scrapers miss it */
   document.querySelectorAll("[data-mail]").forEach((el) => {
-    const m = ["wackoprophet4", "gmail.com"].join("@");
+    const m = ["nustar4", "gmail.com"].join("@");
     el.textContent = m;
     if (el.tagName === "A") el.href = "mailto:" + m;
   });
