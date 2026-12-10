@@ -137,7 +137,7 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 @media (max-width:860px){
   .slides{height:auto;display:grid}
   .slide{position:relative;grid-area:1/1;grid-template-columns:1fr;grid-template-rows:auto auto}
-  .slide .ph{grid-column:1;grid-row:1;aspect-ratio:4/5;max-height:64svh;height:auto}
+  .slide .ph{grid-column:1;grid-row:1;width:100%;height:min(125vw,64svh)}
   .slide .ph::before,.ahero .ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to bottom,rgba(10,11,13,0),var(--bg) 92%);z-index:1;pointer-events:none}
   .slide-copy{grid-column:1;grid-row:2;padding:0 var(--pad) 28px;margin-top:calc(-1 * clamp(40px,12vw,70px))}
   .slide-name{margin-right:0;font-size:clamp(48px,14vw,84px)}
@@ -199,7 +199,7 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 @media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
 .tcard{background:var(--s1);border:1px solid var(--line);display:flex;flex-direction:column}
 .tcard .ph{aspect-ratio:4/5}
-@media (max-width:860px){.tcard .ph{aspect-ratio:4/5;max-height:70svh}}
+@media (max-width:860px){.tcard .ph{aspect-ratio:4/5}}
 .tcard-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tcard-b p{margin:0;color:var(--ink2);font-size:16px}
 .tcard-b .link{margin-top:auto;padding-top:10px}
@@ -242,7 +242,7 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 .hear p{margin:0;color:var(--ink2);font-size:15px;line-height:1.45}
 @media (max-width:860px){
   .ahero{grid-template-columns:minmax(0,1fr);min-height:0}
-  .ahero .ph{aspect-ratio:4/5;max-height:70svh;min-height:0}
+  .ahero .ph{width:100%;height:min(125vw,70svh);min-height:0}
   .ahero-copy{padding:0 var(--pad) 40px;margin-top:calc(-1 * clamp(40px,12vw,70px));position:relative;z-index:2}
   .ahero-copy h1{margin-left:0;font-size:clamp(48px,13vw,80px)}
 }
