@@ -80,17 +80,14 @@
       slides.forEach((s, k) => { const on = k === i; s.classList.toggle("on", on); s.toggleAttribute("inert", !on); s.setAttribute("aria-hidden", String(!on)); });
       tabs.forEach((b, k) => { const on = k === i; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; b.style.setProperty("--p", 0); });
       if (focusTab) tabs[i].focus({ preventScroll: true });
-      // scroll only the tab strip sideways, never the page
-      const strip = tabs[i].parentElement, tb = tabs[i];
-      if (strip.scrollWidth > strip.clientWidth) {
-        const sr = strip.getBoundingClientRect(), r = tb.getBoundingClientRect(), left = r.left - sr.left + strip.scrollLeft, right = left + r.width;
-        if (left < strip.scrollLeft) strip.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
-        else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: right - strip.clientWidth, behavior: reduce ? "auto" : "smooth" });
-      }
       t0 = performance.now();
     };
+    let onScreen = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(hero);
+    }
     const loop = (now) => {
-      if (!paused && !hover) {
+      if (!paused && !hover && onScreen) {
         const p = Math.min(1, (now - t0) / DUR);
         tabs[i].style.setProperty("--p", p.toFixed(4));
         if (p >= 1) show(i + 1);
@@ -116,9 +113,14 @@
     }
     hero.addEventListener("focusin", () => { hover = true; });
     hero.addEventListener("focusout", () => { hover = false; });
-    let x0 = null;
-    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") x0 = e.clientX; });
-    stage.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+    let x0 = null, y0 = null;
+    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { x0 = e.clientX; y0 = e.clientY; } });
+    stage.addEventListener("pointercancel", () => { x0 = y0 = null; });
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = y0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+    });
     document.addEventListener("visibilitychange", () => { hover = document.hidden; });
     show(0);
     raf = requestAnimationFrame(loop);

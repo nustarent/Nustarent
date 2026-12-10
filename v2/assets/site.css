@@ -144,7 +144,7 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
   .hero-bar{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding-inline:var(--pad)}
   .hero-bar h1{grid-column:1;grid-row:1;white-space:normal}
   .ctrl{grid-column:2;grid-row:1}
-  .tabs{grid-column:1/-1;grid-row:2;justify-self:stretch;margin-inline:calc(-1 * var(--pad));padding-inline:calc(var(--pad) - 14px)}
+  .tabs{grid-column:1/-1;grid-row:2;justify-self:stretch;flex-wrap:wrap;overflow:visible;gap:0 2px;margin-inline:-14px}
 }
 
 /* ---------- home: artists index ---------- */
