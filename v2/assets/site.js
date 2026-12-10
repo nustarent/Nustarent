@@ -79,8 +79,14 @@
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { const on = k === i; s.classList.toggle("on", on); s.toggleAttribute("inert", !on); s.setAttribute("aria-hidden", String(!on)); });
       tabs.forEach((b, k) => { const on = k === i; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; b.style.setProperty("--p", 0); });
-      if (focusTab) tabs[i].focus();
-      tabs[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+      if (focusTab) tabs[i].focus({ preventScroll: true });
+      // scroll only the tab strip sideways, never the page
+      const strip = tabs[i].parentElement, tb = tabs[i];
+      if (strip.scrollWidth > strip.clientWidth) {
+        const sr = strip.getBoundingClientRect(), r = tb.getBoundingClientRect(), left = r.left - sr.left + strip.scrollLeft, right = left + r.width;
+        if (left < strip.scrollLeft) strip.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+        else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: right - strip.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      }
       t0 = performance.now();
     };
     const loop = (now) => {
