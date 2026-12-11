@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /index-old.html
+Disallow: /nustar-dashboard.html
+Disallow: /v2/
+
+Sitemap: https://nustarent.com/sitemap.xml
