@@ -275,3 +275,10 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 .story p strong{color:var(--ink);font-weight:700}
 .story h2{font-size:clamp(28px,3.4vw,40px);font-stretch:120%;letter-spacing:-.02em;margin:56px 0 20px}
 .story .ph{aspect-ratio:3/2;margin:40px 0}
+
+/* AdSense: nothing shows (no label, no gap) until an ad actually fills the spot */
+.ad-slot{padding:0}
+.ad-slot .ad-label{display:none;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.ad-slot:has(ins[data-ad-status="filled"]){padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.ad-slot:has(ins[data-ad-status="filled"]) .ad-label{display:block}
+.ad-slot ins[data-ad-status="unfilled"]{display:none!important}
