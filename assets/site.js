@@ -53,7 +53,7 @@
   audio.addEventListener("ended", stop);
   audio.addEventListener("error", () => {
     const btn = current; stop();
-    if (btn && btn.dataset.href) window.open(btn.dataset.href, "_blank", "noopener");
+    if (btn) openPick(pickFor(btn));
   });
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".play");
@@ -61,14 +61,44 @@
     e.preventDefault();
     if (current === btn) { audio.pause(); stop(); return; }
     stop();
-    if (!btn.dataset.src) { if (btn.dataset.href) window.open(btn.dataset.href, "_blank", "noopener"); return; }
+    if (!btn.dataset.src) { openPick(pickFor(btn)); return; }
     current = btn;
     btn.setAttribute("aria-pressed", "true");
     btn.setAttribute("aria-label", "Pause preview of " + btn.dataset.title);
     audio.src = btn.dataset.src;
     const p = audio.play();
-    if (p && p.catch) p.catch(() => { const b = current; stop(); if (b && b.dataset.href) window.open(b.dataset.href, "_blank", "noopener"); });
+    if (p && p.catch) p.catch(() => { const b = current; stop(); if (b) openPick(pickFor(b)); });
     track("preview_play", btn.dataset.title);
+  });
+
+
+  /* listen picker: Spotify or Apple Music */
+  const EXT = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  let sheet = null;
+  const openPick = (a) => {
+    if (!a || !a.dataset.am || typeof HTMLDialogElement === "undefined") { if (a) window.open(a.href, "_blank", "noopener"); return; }
+    if (!sheet) {
+      sheet = document.createElement("dialog");
+      sheet.className = "pick-sheet";
+      sheet.setAttribute("aria-labelledby", "pick-t");
+      sheet.innerHTML = '<div class="pick-in"><div class="pick-top"><img class="pick-cov" alt="" width="64" height="64"><div class="pick-txt"><div class="pick-k">Listen on</div><div class="pick-t" id="pick-t"></div><div class="pick-a"></div></div><button type="button" class="pick-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pick-row"><a class="btn pick-sp" target="_blank" rel="noopener">Spotify ' + EXT + '</a><a class="btn-line pick-am" target="_blank" rel="noopener">Apple Music ' + EXT + '</a></div></div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".pick-x") || e.target.closest(".pick-row a")) sheet.close(); });
+    }
+    sheet.querySelector(".pick-t").textContent = a.dataset.t;
+    sheet.querySelector(".pick-a").textContent = a.dataset.a;
+    const img = sheet.querySelector(".pick-cov");
+    img.src = a.dataset.cov || ""; img.hidden = !a.dataset.cov;
+    sheet.querySelector(".pick-sp").href = a.href;
+    sheet.querySelector(".pick-am").href = a.dataset.am;
+    sheet.showModal();
+  };
+  const pickFor = (btn) => btn && btn.closest(".rel") && btn.closest(".rel").querySelector("a.pick");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a.pick");
+    if (!a || !a.dataset.am || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openPick(a);
   });
 
   /* hero slideshow */
