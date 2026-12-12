@@ -101,6 +101,13 @@
     openPick(a);
   });
 
+
+  /* shows: drop anything after its date */
+  document.querySelectorAll(".show[data-date]").forEach((el) => {
+    if (new Date(el.dataset.date + "T23:59:59") < new Date()) el.remove();
+  });
+  document.querySelectorAll(".shows").forEach((box) => { if (!box.querySelector(".show")) box.remove(); });
+
   /* hero slideshow */
   const hero = document.querySelector(".hero");
   if (hero) {
