@@ -83,7 +83,7 @@ POSTS = [
                     "**Me:** 103.7 FM and ULTRABEAM, plus a writing credit on PROMNIGHT II.",
                     "**BELLE:** TIL WE MEET AGAIN, and she's on 103.7 FM too.",
                     "**Lil risky, GetBack and Locky:** ANOMOLY."]},
-            "Rebecca is on more than the titles say. She also sings on PROMNIGHT II and ZUKINI. The title track, LAFAYETTE, is the one that's all Nate.",
+            "Rebecca is on more than the titles say. You can hear her on PROMNIGHT II and ZUKINI too. The title track, LAFAYETTE, is the one that's all Nate.",
             "HYPERDRIVE is the only song with two NUSTAR artists on it besides Nate, with Kid Wcked and Rebecca together. It's the closest thing to a NUSTAR group song on the album.",
             "The album was the middle of a crazy run for Nate. Between October and December 2025 he put out six releases in about ten weeks:",
             {"ol": ["**NEW EGYPT** (October 3). The first single, with Kvng Henry.",
