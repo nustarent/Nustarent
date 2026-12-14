@@ -1,0 +1,33 @@
+name: Publish scheduled news posts
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every morning around 8:17 AM New York time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build news pages (only posts dated today or earlier)
+        run: python3 _tools/build_news.py
+      - name: Commit and push if a new post went live
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Publish scheduled news posts"
+            git push
+            curl -s -X POST \
+              -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
+          else
+            echo "Nothing new to publish today."
+          fi
