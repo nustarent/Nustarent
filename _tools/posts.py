@@ -130,7 +130,7 @@ POSTS = [
                 "**Things won't happen the way you planned.** LAFAYETTE was set for October, and we were rushing to hit that date. We didn't have time to do everything we wanted. It came out, but next time I'd rather take the time to get everything right.",
                 "**Never promise anything.** UNISEX was supposed to drop in July 2026. Then our setup fell through and it didn't happen. That's why you won't see a date from us until it's real.",
                 "**Never work with unreliable people.** Some people won't just waste your time, they'll set you back. One person not doing their part can hold up a whole album.",
-                "**Surround yourself with people who rock with you.** There will be people who try to ruin it for you. Keep the ones who show up close.",
+                "**Keep people around who actually have your back.** There will be people who try to ruin it for you. Keep the ones who show up close.",
                 "**Some people won't listen.** You'll tell them something, they'll ignore it, and then they'll hit you up after it goes wrong. I can't stand that, but it happens.",
             ]},
             "None of that stopped us though. We've got four artists, a studio, a show in New York and a whole year of plans. We're just smarter about it now.",
