@@ -94,6 +94,7 @@ POSTS = [
                     "**k w a m ë** (December 8). Two songs."]},
             "That's a lot for anybody, let alone someone producing almost everything himself.",
             "I'm on two of these songs myself. 103.7 FM is an interlude, and ULTRABEAM is the one where I actually rap. I'll get into that in another post lol.",
+            "Want every writer and voice on every song? The full credits are on the [LAFAYETTE page](../releases/lafayette.html).",
             "Want it on your shelf? LAFAYETTE is on vinyl through [Elasticstage](https://elasticstage.com/wackoprophet/releases/lafayette-album).",
             f"Stream it on [Spotify]({SPOTIFY_LAF}) and [Apple Music]({APPLE_LAF}).",
         ],
