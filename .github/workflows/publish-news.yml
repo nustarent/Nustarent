@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build news pages (only posts dated today or earlier)
-        run: python3 _tools/build_news.py
+        run: python3 -B _tools/build_news.py
       - name: Commit and push if a new post went live
         run: |
           if [ -n "$(git status --porcelain)" ]; then
