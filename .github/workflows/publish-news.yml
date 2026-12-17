@@ -2,7 +2,9 @@ name: Publish scheduled news posts
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # every morning around 8:17 AM New York time
+    # GitHub often runs scheduled jobs hours late or skips them, so check several times a day.
+    # Each run only commits when a post is due, so the extra runs do nothing on other days.
+    - cron: "17 5,9,13,17,21 * * *"   # about 12:17, 4:17, 8:17 AM, 12:17 and 4:17 PM New York time
   workflow_dispatch:
 
 permissions:
