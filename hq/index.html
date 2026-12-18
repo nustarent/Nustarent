@@ -16,7 +16,7 @@
 .hq-top h1{font-size:clamp(34px,7vw,56px);font-stretch:125%;letter-spacing:-.03em}
 .hq-top p{margin:6px 0 0;color:var(--ink3);font-size:14px}
 .range{display:flex;border:1px solid var(--line2)}
-.range button{min-height:44px;padding:0 16px;background:none;border:0;color:var(--ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.range button{min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .range button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:40px}
 .kpi{background:var(--s1);padding:18px 18px 20px}
@@ -71,6 +71,7 @@
 <button type="button" data-days="7" aria-pressed="false">7 days</button>
 <button type="button" data-days="30" aria-pressed="true">30 days</button>
 <button type="button" data-days="90" aria-pressed="false">90 days</button>
+<button type="button" data-days="365" aria-pressed="false">Year</button>
 </div>
 </div>
 <div id="out" aria-live="polite"><p class="load">Loading…</p></div>
@@ -79,9 +80,9 @@
 <script>
 {
   const ROSTER = ["Wacko Prophet", "Rebecca Beecham", "Kid Wcked", "Kvng Henry", "Wyolkens", "NUSTAR"];
-  const LABEL = { view: "Page views", play: "Preview plays", spotify: "Spotify", apple: "Apple Music", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", dm: "Instagram DMs", vinyl: "Vinyl Buy", email: "Email", form: "Booking forms", gumroad: "Gumroad", link: "Other links" };
-  const ONE = { view: "Page view", play: "Preview play", spotify: "Spotify click", apple: "Apple Music click", instagram: "Instagram click", tiktok: "TikTok click", youtube: "YouTube click", dm: "Instagram DM click", vinyl: "Vinyl Buy click", email: "Email click", form: "Booking form sent", gumroad: "Gumroad click", link: "Link click" };
-  const SHORT = { view: "Views", play: "Plays", spotify: "Spotify", apple: "Apple", instagram: "IG", tiktok: "TikTok", youtube: "YouTube", dm: "IG DMs", vinyl: "Vinyl", form: "Bookings", email: "Email", gumroad: "Gumroad", link: "Links" };
+  const LABEL = { view: "Page views", play: "Preview plays", spotify: "Spotify", apple: "Apple Music", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", dm: "Instagram DMs", vinyl: "Vinyl Buy", email: "Email", form: "Booking forms", gumroad: "Gumroad", link: "Other links", beat: "Beat store clicks" };
+  const ONE = { view: "Page view", play: "Preview play", spotify: "Spotify click", apple: "Apple Music click", instagram: "Instagram click", tiktok: "TikTok click", youtube: "YouTube click", dm: "Instagram DM click", vinyl: "Vinyl Buy click", email: "Email click", form: "Booking form sent", gumroad: "Gumroad click", link: "Link click", beat: "Beat store click" };
+  const SHORT = { view: "Views", play: "Plays", spotify: "Spotify", apple: "Apple", instagram: "IG", tiktok: "TikTok", youtube: "YouTube", dm: "IG DMs", vinyl: "Vinyl", form: "Bookings", email: "Email", gumroad: "Gumroad", link: "Links", beat: "Beats" };
   const out = document.getElementById("out");
   const updated = document.getElementById("updated");
   const key = decodeURIComponent(location.hash.slice(1));
@@ -119,7 +120,7 @@
     const listen = (t.spotify || 0) + (t.apple || 0);
     const social = (t.instagram || 0) + (t.tiktok || 0) + (t.youtube || 0) + (t.dm || 0);
     let html = '<div class="kpis">'
-      + [["Page views", t.view], ["Preview plays", t.play], ["Spotify + Apple clicks", listen], ["Social clicks", social], ["Vinyl clicks", t.vinyl], ["Booking forms", t.form]]
+      + [["Page views", t.view], ["Preview plays", t.play], ["Spotify + Apple clicks", listen], ["Social clicks", social], ["Vinyl clicks", t.vinyl], ["Booking forms", t.form]].concat(t.beat ? [["Beat store clicks", t.beat]] : [])
         .map(([l, v]) => '<div class="kpi"><b>' + n(v) + "</b><span>" + esc(l) + "</span></div>").join("")
       + "</div>";
 
@@ -144,6 +145,16 @@
     items.forEach((r) => { const k = r.item + "|" + r.artist; const s = (songs[k] = songs[k] || { label: r.item, sub: r.artist, n: 0, plays: 0, clicks: 0 }); s.n += r.n; if (r.event === "play") s.plays += r.n; else s.clicks += r.n; });
     const songRows = Object.values(songs).sort((a, b) => b.n - a.n).slice(0, 15).map((s) => ({ label: s.label, sub: [s.sub, n(s.plays) + (s.plays === 1 ? " play" : " plays"), n(s.clicks) + (s.clicks === 1 ? " listen/buy click" : " listen/buy clicks")].filter(Boolean).join(" · "), n: s.n }));
     html += "<h2>Songs<small>Preview plays plus Spotify, Apple Music and vinyl clicks.</small></h2>" + barList(songRows, songRows[0] && songRows[0].n);
+
+    /* old beat store (clicks on the Basic / Premium / Exclusive buttons) */
+    const beats = {};
+    (d.items || []).filter((r) => r.event === "beat").forEach((r) => {
+      const [name, tier] = String(r.item).split(" · ");
+      const b = (beats[name] = beats[name] || { label: name, n: 0, tiers: {} });
+      b.n += r.n; b.tiers[tier || "Other"] = (b.tiers[tier || "Other"] || 0) + r.n;
+    });
+    const beatRows = Object.values(beats).sort((a, b) => b.n - a.n).map((b) => ({ label: b.label, sub: ["Basic", "Premium", "Exclusive"].filter((k) => b.tiers[k]).map((k) => k + " " + n(b.tiers[k])).join(" · "), n: b.n }));
+    if (beatRows.length) html += "<h2>Beat store<small>Clicks on Basic, Premium and Exclusive from the old beat store.</small></h2>" + barList(beatRows, beatRows[0].n);
 
     /* traffic */
     const src = (d.sources || []).map((r) => ({ label: sourceName(r.source), n: r.n }));
@@ -171,10 +182,19 @@
       const k = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
       daysArr.push({ k, v: byDay[k] ? byDay[k].views : 0, label: dt.toLocaleDateString("en-US", { month: "short", day: "numeric" }) });
     }
+    const weekly = d.days > 90;
+    if (weekly) {
+      const wk = [];
+      for (let i = 0; i < daysArr.length; i += 7) {
+        const chunk = daysArr.slice(i, i + 7);
+        wk.push({ k: chunk[0].k, v: chunk.reduce((s, x) => s + x.v, 0), label: "Week of " + chunk[0].label });
+      }
+      daysArr.length = 0; daysArr.push(...wk);
+    }
     const maxDay = Math.max(1, ...daysArr.map((x) => x.v));
-    html += "<div><h2>Views per day</h2><div class=\"daily\" role=\"img\" aria-label=\"Page views per day\">"
+    html += "<div><h2>Views per " + (weekly ? "week" : "day") + "</h2><div class=\"daily\" role=\"img\" aria-label=\"Page views per day\">"
       + daysArr.map((x) => '<div class="' + (x.v ? "" : "zero") + '" style="height:' + (x.v ? Math.max(4, Math.round((x.v / maxDay) * 100)) : 0) + '%" title="' + esc(x.label + ": " + x.v + " views") + '"></div>').join("")
-      + '</div><div class="daily-legend"><span>' + esc(daysArr[0].label) + "</span><span>Busiest day: " + n(maxDay === 1 && !daysArr.some((x) => x.v) ? 0 : maxDay) + "</span><span>Today</span></div></div></div>";
+      + '</div><div class="daily-legend"><span>' + esc(daysArr[0].label) + "</span><span>Busiest " + (weekly ? "week" : "day") + ": " + n(maxDay === 1 && !daysArr.some((x) => x.v) ? 0 : maxDay) + "</span><span>" + (weekly ? "This week" : "Today") + "</span></div></div></div>";
 
     /* latest */
     const recent = d.recent || [];
@@ -189,7 +209,7 @@
       : '<p class="empty">Nothing yet. Open nustarent.com and tap around to test it.</p>');
 
     show(html);
-    updated.textContent = "Last " + d.days + " days · updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    updated.textContent = (d.days >= 365 ? "Last 12 months" : "Last " + d.days + " days") + " · updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   };
 
   const load = async () => {
