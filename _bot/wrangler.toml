@@ -1,0 +1,14 @@
+# NUSTAR stats bot (Cloudflare Worker "nustar-stats"). Kept here for reference and for deploying with wrangler.
+name = "nustar-stats"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [
+  { pattern = "nustarent.com/api/*", zone_name = "nustarent.com" },
+  { pattern = "www.nustarent.com/api/*", zone_name = "nustarent.com" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nustar-stats"
+database_id = "c6b62748-d4f2-4e3f-92d9-dfd7dbd84965"

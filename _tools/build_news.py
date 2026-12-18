@@ -132,7 +132,7 @@ def foot(depth):
 <div class="foot-base"><span>&copy; 2026 NUSTAR Entertainment · New Jersey · Est. 2025</span><span>All music protected under copyright. <a href="{p}privacy.html">Privacy</a></span></div>
 </div>
 </footer>
-<script src="{p}assets/site.js?v=d0b7b7ef" defer></script>
+<script src="{p}assets/site.js?v=09a04574" defer></script>
 </body>
 </html>
 """

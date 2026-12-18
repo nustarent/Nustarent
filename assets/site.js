@@ -1,17 +1,86 @@
 {
-  /* analytics: same Supabase table the dashboard already reads */
-  const SB_URL = "https://fmjnuyakdujordnhsvuk.supabase.co";
-  const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtam51eWFrZHVqb3JkbmhzdnVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYyMDkyNTcsImV4cCI6MjA5MTc4NTI1N30.EtX-g8ZBi0Rga_v3kh6PceQQPALKFyViwUnvm0S8W6s";
-  const track = (event, beat) => {
+  /* stats: views, plays and clicks go to the NUSTAR stats bot at /api/e (see _bot/worker.js).
+     Counts only: no names, emails, IPs or cookies. The private stats page is /hq/. */
+  const LIVE = /(^|\.)nustarent\.com$/.test(location.hostname);
+  const txt = (el) => (el && el.textContent || "").replace(/\s+/g, " ").trim() || null;
+  const cut = (s, n) => (s ? String(s).slice(0, n) : null);
+  const page = location.pathname.replace(/index\.html$/, "") || "/";
+  const device = (() => {
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const w = Math.min(screen.width || 0, screen.height || 0) || window.innerWidth;
+    return coarse ? (w < 600 ? "phone" : "tablet") : "desktop";
+  })();
+  const source = (() => {
     try {
-      fetch(SB_URL + "/rest/v1/analytics", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, Prefer: "return=minimal" },
-        body: JSON.stringify({ event, beat: beat || null })
-      }).catch(() => {});
+      if (!document.referrer) return null;
+      const h = new URL(document.referrer).hostname.replace(/^(www|m|l|lm|mobile)\./, "");
+      return /(^|\.)nustarent\.com$/.test(h) ? null : h;
+    } catch (e) { return null; }
+  })();
+  const send = (event, info = {}) => {
+    if (!LIVE) return;
+    const row = JSON.stringify({ event, artist: cut(info.artist, 60), item: cut(info.item, 120), page: cut(page, 120), source: event === "view" ? cut(source, 80) : null, device });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon("/api/e", row)) return;
+      fetch("/api/e", { method: "POST", body: row, keepalive: true }).catch(() => {});
     } catch (e) {}
   };
-  track(document.body.dataset.event || "page_view", document.body.dataset.page || null);
+  /* who a link or button belongs to, read from where it sits on the page */
+  const artistFor = (el) => {
+    const tagged = el.closest("[data-artist]");
+    if (tagged) return tagged.dataset.artist;
+    const rel = el.closest(".rel");
+    if (rel && rel.querySelector("a.pick")) return rel.querySelector("a.pick").dataset.a;
+    const slide = el.closest(".slide");
+    if (slide) return txt(slide.querySelector(".slide-name"));
+    const card = el.closest(".tcard");
+    if (card) return txt(card.querySelector(".h3"));
+    const sheet = el.closest(".pick-sheet");
+    if (sheet) return txt(sheet.querySelector(".pick-a"));
+    const play = el.closest(".play");
+    if (play && / by /.test(play.dataset.title || "")) return play.dataset.title.split(" by ").pop();
+    if (document.body.dataset.event === "artist_view") return txt(document.querySelector(".ahero h1"));
+    if (document.body.dataset.page === "release") return txt(document.querySelector(".rel-head .news-meta a"));
+    return null;
+  };
+  const itemFor = (el) => {
+    const rel = el.closest(".rel");
+    if (rel && rel.querySelector("a.pick")) return rel.querySelector("a.pick").dataset.t;
+    const sheet = el.closest(".pick-sheet");
+    if (sheet) return txt(sheet.querySelector(".pick-t"));
+    const play = el.closest(".play");
+    if (play && play.dataset.title) return play.dataset.title.split(" by ").slice(0, -1).join(" by ") || play.dataset.title;
+    if (document.body.dataset.page === "release") return txt(document.querySelector(".rel-head h1"));
+    return null;
+  };
+  {
+    const artistPage = document.body.dataset.event === "artist_view" ? txt(document.querySelector(".ahero h1")) : null;
+    send("view", { artist: artistPage, item: cut(document.title.replace(/\s*[·|–-]\s*NUSTAR.*$/i, ""), 120) });
+  }
+  /* outbound clicks: which platform, for which artist */
+  const KINDS = [
+    [/(^|\.)spotify\.com$/, "spotify"], [/(^|\.)music\.apple\.com$/, "apple"], [/(^|\.)instagram\.com$/, "instagram"],
+    [/^ig\.me$/, "dm"], [/(^|\.)tiktok\.com$/, "tiktok"], [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube"],
+    [/(^|\.)elasticstage\.com$/, "vinyl"], [/(^|\.)gumroad\.com$/, "gumroad"]
+  ];
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    if (a.matches("a.pick") && a.dataset.am && !(e.metaKey || e.ctrlKey || e.shiftKey)) return; /* opens the picker; the pick is counted */
+    let kind = null, handle = null;
+    if (a.protocol === "mailto:") kind = "email";
+    else {
+      let u; try { u = new URL(a.href); } catch (err) { return; }
+      if (/(^|\.)nustarent\.com$/.test(u.hostname) || u.hostname === location.hostname) return;
+      const host = u.hostname.replace(/^www\./, "");
+      const hit = KINDS.find(([re]) => re.test(host));
+      kind = hit ? hit[1] : "link";
+      if (kind === "instagram" || kind === "tiktok" || kind === "youtube") handle = (u.pathname.split("/").filter(Boolean)[0] || "").replace(/^@/, "") || null;
+      if (kind === "link") handle = host;
+    }
+    const who = artistFor(a) || (/^nustar/i.test(handle || "") ? "NUSTAR" : null);
+    send(kind, { artist: who, item: handle ? (kind === "link" ? handle : "@" + handle) : itemFor(a) });
+  }, true);
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -68,7 +137,7 @@
     audio.src = btn.dataset.src;
     const p = audio.play();
     if (p && p.catch) p.catch(() => { const b = current; stop(); if (b) openPick(pickFor(b)); });
-    track("preview_play", btn.dataset.title);
+    send("play", { artist: artistFor(btn), item: itemFor(btn) });
   });
 
 
@@ -199,9 +268,10 @@
       try {
         const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
         if (!r.ok) throw new Error(r.status);
+        const who = form.elements.artist ? form.elements.artist.value : null;
+        send("form", { artist: who && who !== "Anyone" ? who : null, item: form.elements.inquiry ? form.elements.inquiry.value : null });
         form.reset();
         status.className = "status ok"; status.textContent = "Sent. We'll hit you back.";
-        track("contact_sent", null);
       } catch (err) {
         status.className = "status err"; status.textContent = "Didn't go through. DM @nustar.ent on Instagram instead.";
       } finally { btn.disabled = false; btn.textContent = "Send it"; }

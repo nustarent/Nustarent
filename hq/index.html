@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>NUSTAR Stats</title>
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=ada9651f">
+<style>
+.hq{padding-block:28px 72px}
+.hq-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.hq-top h1{font-size:clamp(34px,7vw,56px);font-stretch:125%;letter-spacing:-.03em}
+.hq-top p{margin:6px 0 0;color:var(--ink3);font-size:14px}
+.range{display:flex;border:1px solid var(--line2)}
+.range button{min-height:44px;padding:0 16px;background:none;border:0;color:var(--ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.range button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:40px}
+.kpi{background:var(--s1);padding:18px 18px 20px}
+.kpi b{display:block;font-size:clamp(34px,6vw,48px);font-stretch:118%;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:8px;color:var(--ink2);font-size:14px;font-weight:600}
+.hq h2{font-size:clamp(24px,4vw,32px);font-stretch:118%;letter-spacing:-.02em;margin:48px 0 16px}
+.hq h2 small{display:block;margin-top:6px;font-size:14px;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--ink3)}
+.artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.acard{background:var(--s1);border:1px solid var(--line);padding:18px}
+.acard h3{font-size:22px;font-stretch:118%;letter-spacing:-.01em;margin-bottom:14px}
+.acard h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.acard h3 small{font-size:14px;font-weight:700;font-stretch:100%;color:var(--steel);white-space:nowrap}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.mini b{display:block;font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.mini span{display:block;margin-top:4px;color:var(--ink2);font-size:13px;line-height:1.2}
+.mini.zero b{color:var(--ink3);font-weight:600}
+.bars{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bars .lab{overflow-wrap:anywhere;font-weight:600}
+.bars .lab small{display:block;color:var(--ink3);font-weight:500;font-size:13px}
+.bars .num{font-weight:800;font-variant-numeric:tabular-nums}
+.bars .bar{grid-column:1/-1;height:4px;background:var(--line)}
+.bars .bar i{display:block;height:100%;background:var(--steel)}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
+.daily{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--line2);padding-top:8px}
+.daily div{flex:1;min-width:3px;background:var(--steel);opacity:.85;position:relative}
+.daily div.zero{background:var(--line2);min-height:2px}
+.daily-legend{display:flex;justify-content:space-between;color:var(--ink3);font-size:13px;margin-top:8px}
+.feed{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed time{color:var(--ink3);font-size:13px;padding-top:2px}
+.feed b{font-weight:700}
+.feed small{display:block;color:var(--ink3);font-size:13px}
+.msg{background:var(--s1);border:1px solid var(--line);padding:24px;max-width:520px}
+.msg p{margin:8px 0 0;color:var(--ink2)}
+.empty{color:var(--ink3);padding:16px 0;border-top:1px solid var(--line)}
+.note{margin-top:48px;color:var(--ink3);font-size:13px}
+.load{color:var(--ink3)}
+</style>
+</head>
+<body>
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../img/nustar-wordmark-tight.svg" alt="NUSTAR" width="1706" height="445"></a>
+<button class="btn-line" id="refresh" type="button" style="min-height:40px;padding:0 14px">Refresh</button>
+</div>
+</header>
+<main class="wrap hq">
+<div class="hq-top">
+<div><h1>Stats</h1><p id="updated">Loading…</p></div>
+<div class="range" role="group" aria-label="Time range">
+<button type="button" data-days="7" aria-pressed="false">7 days</button>
+<button type="button" data-days="30" aria-pressed="true">30 days</button>
+<button type="button" data-days="90" aria-pressed="false">90 days</button>
+</div>
+</div>
+<div id="out" aria-live="polite"><p class="load">Loading…</p></div>
+<p class="note">Counts only: no names, emails or IPs. This page isn't counted. Keep the link private: anyone with it can see these numbers.</p>
+</main>
+<script>
+{
+  const ROSTER = ["Wacko Prophet", "Rebecca Beecham", "Kid Wcked", "Kvng Henry", "Wyolkens", "NUSTAR"];
+  const LABEL = { view: "Page views", play: "Preview plays", spotify: "Spotify", apple: "Apple Music", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", dm: "Instagram DMs", vinyl: "Vinyl Buy", email: "Email", form: "Booking forms", gumroad: "Gumroad", link: "Other links" };
+  const ONE = { view: "Page view", play: "Preview play", spotify: "Spotify click", apple: "Apple Music click", instagram: "Instagram click", tiktok: "TikTok click", youtube: "YouTube click", dm: "Instagram DM click", vinyl: "Vinyl Buy click", email: "Email click", form: "Booking form sent", gumroad: "Gumroad click", link: "Link click" };
+  const SHORT = { view: "Views", play: "Plays", spotify: "Spotify", apple: "Apple", instagram: "IG", tiktok: "TikTok", youtube: "YouTube", dm: "IG DMs", vinyl: "Vinyl", form: "Bookings", email: "Email", gumroad: "Gumroad", link: "Links" };
+  const out = document.getElementById("out");
+  const updated = document.getElementById("updated");
+  const key = decodeURIComponent(location.hash.slice(1));
+  let days = 30;
+  try { days = Number(localStorage.getItem("hq-days")) || 30; } catch (e) {}
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const n = (v) => Number(v || 0).toLocaleString("en-US");
+  const ago = (iso) => {
+    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + "m ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    return Math.floor(s / 86400) + "d ago";
+  };
+  const pageName = (p) => {
+    if (!p || p === "/") return "Home";
+    const m = p.match(/\/(artists|news|releases)\/([^/.]*)/);
+    if (m && m[2]) return m[2].replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    if (/\/news\/?$/.test(p)) return "News";
+    return p.replace(/^\/|\.html$/g, "") || "Home";
+  };
+  const sourceName = (h) => {
+    const map = { "instagram.com": "Instagram", "tiktok.com": "TikTok", "google.com": "Google", "linktr.ee": "Linktree", "youtube.com": "YouTube", "t.co": "X / Twitter", "x.com": "X / Twitter", "facebook.com": "Facebook", "open.spotify.com": "Spotify", "snapchat.com": "Snapchat", "bing.com": "Bing", "duckduckgo.com": "DuckDuckGo" };
+    return map[h] || h;
+  };
+  const barList = (rows, max) => rows.length
+    ? '<ul class="bars">' + rows.map((r) => '<li><span class="lab">' + esc(r.label) + (r.sub ? "<small>" + esc(r.sub) + "</small>" : "") + '</span><span class="num">' + n(r.n) + '</span><span class="bar"><i style="width:' + Math.max(2, Math.round((r.n / (max || 1)) * 100)) + '%"></i></span></li>').join("") + "</ul>"
+    : '<p class="empty">Nothing yet.</p>';
+
+  const show = (html) => { out.innerHTML = html; };
+
+  const render = (d) => {
+    const t = d.totals || {};
+    const listen = (t.spotify || 0) + (t.apple || 0);
+    const social = (t.instagram || 0) + (t.tiktok || 0) + (t.youtube || 0) + (t.dm || 0);
+    let html = '<div class="kpis">'
+      + [["Page views", t.view], ["Preview plays", t.play], ["Spotify + Apple clicks", listen], ["Social clicks", social], ["Vinyl clicks", t.vinyl], ["Booking forms", t.form]]
+        .map(([l, v]) => '<div class="kpi"><b>' + n(v) + "</b><span>" + esc(l) + "</span></div>").join("")
+      + "</div>";
+
+    /* artists, in roster order so nobody gets ranked */
+    const per = {};
+    (d.artists || []).forEach((r) => { if (!r.artist) return; (per[r.artist] = per[r.artist] || {})[r.event] = r.n; });
+    const names = ROSTER.concat(Object.keys(per).filter((a) => !ROSTER.includes(a)).sort());
+    html += "<h2>Artists<small>Views of their page plus every play and click tied to them.</small></h2><div class=\"artists\">"
+      + names.map((a) => {
+        const e = per[a] || {};
+        const base = a === "NUSTAR" ? ["instagram", "tiktok", "youtube", "dm"] : ["view", "play", "spotify", "apple", "instagram", "tiktok"];
+        const extra = Object.keys(e).filter((k) => !base.includes(k) && e[k]);
+        const total = Object.values(e).reduce((s, v) => s + Number(v), 0);
+        return '<div class="acard"><h3>' + esc(a) + "<small>" + n(total) + ' total</small></h3><div class="minis">'
+          + base.concat(extra).map((k) => '<div class="mini' + (e[k] ? "" : " zero") + '"><b>' + n(e[k]) + "</b><span>" + esc(SHORT[k] || LABEL[k] || k) + "</span></div>").join("")
+          + "</div></div>";
+      }).join("") + "</div>";
+
+    /* songs and links */
+    const items = (d.items || []).filter((r) => r.event === "play" || r.event === "spotify" || r.event === "apple" || r.event === "vinyl");
+    const songs = {};
+    items.forEach((r) => { const k = r.item + "|" + r.artist; const s = (songs[k] = songs[k] || { label: r.item, sub: r.artist, n: 0, plays: 0, clicks: 0 }); s.n += r.n; if (r.event === "play") s.plays += r.n; else s.clicks += r.n; });
+    const songRows = Object.values(songs).sort((a, b) => b.n - a.n).slice(0, 15).map((s) => ({ label: s.label, sub: [s.sub, n(s.plays) + (s.plays === 1 ? " play" : " plays"), n(s.clicks) + (s.clicks === 1 ? " listen/buy click" : " listen/buy clicks")].filter(Boolean).join(" · "), n: s.n }));
+    html += "<h2>Songs<small>Preview plays plus Spotify, Apple Music and vinyl clicks.</small></h2>" + barList(songRows, songRows[0] && songRows[0].n);
+
+    /* traffic */
+    const src = (d.sources || []).map((r) => ({ label: sourceName(r.source), n: r.n }));
+    const views = t.view || 0;
+    const fromLinks = src.reduce((s, r) => s + r.n, 0);
+    if (views > fromLinks) src.push({ label: "Typed it in / saved link / no info", n: views - fromLinks });
+    src.sort((a, b) => b.n - a.n);
+    const pages = (d.pages || []).map((r) => ({ label: pageName(r.page), sub: r.page, n: r.n }));
+    const dev = d.devices || {};
+    const devRows = ["phone", "desktop", "tablet", "unknown"].filter((k) => dev[k]).map((k) => ({ label: k[0].toUpperCase() + k.slice(1), n: dev[k] }));
+    html += '<div class="two-col"><div><h2>Where people came from</h2>' + barList(src, src[0] && src[0].n) + "</div>"
+      + "<div><h2>Most viewed pages</h2>" + barList(pages, pages[0] && pages[0].n) + "</div></div>";
+    const countryName = (c) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c) || c; } catch (e) { return c; } };
+    const ctry = (d.countries || []).map((r) => ({ label: countryName(r.country), n: r.n }));
+    html += '<div class="two-col"><div><h2>Countries</h2>' + barList(ctry, ctry[0] && ctry[0].n) + "</div>"
+      + "<div><h2>Phone or computer</h2>" + barList(devRows, Math.max(1, ...devRows.map((r) => r.n))) + "</div></div>";
+    html += '<div>';
+
+    /* daily */
+    const byDay = {};
+    (d.daily || []).forEach((r) => { byDay[r.d] = r; });
+    const daysArr = [];
+    for (let i = d.days - 1; i >= 0; i--) {
+      const dt = new Date(); dt.setDate(dt.getDate() - i);
+      const k = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+      daysArr.push({ k, v: byDay[k] ? byDay[k].views : 0, label: dt.toLocaleDateString("en-US", { month: "short", day: "numeric" }) });
+    }
+    const maxDay = Math.max(1, ...daysArr.map((x) => x.v));
+    html += "<div><h2>Views per day</h2><div class=\"daily\" role=\"img\" aria-label=\"Page views per day\">"
+      + daysArr.map((x) => '<div class="' + (x.v ? "" : "zero") + '" style="height:' + (x.v ? Math.max(4, Math.round((x.v / maxDay) * 100)) : 0) + '%" title="' + esc(x.label + ": " + x.v + " views") + '"></div>').join("")
+      + '</div><div class="daily-legend"><span>' + esc(daysArr[0].label) + "</span><span>Busiest day: " + n(maxDay === 1 && !daysArr.some((x) => x.v) ? 0 : maxDay) + "</span><span>Today</span></div></div></div>";
+
+    /* latest */
+    const recent = d.recent || [];
+    html += "<h2>Latest activity</h2>" + (recent.length
+      ? '<ul class="feed">' + recent.map((r) => {
+          const what = ONE[r.event] || r.event;
+          const bits = [r.artist, r.event === "view" ? null : r.item].filter(Boolean).join(" · ");
+          const where = [r.event === "view" ? pageName(r.page) : "on " + pageName(r.page), r.source ? "from " + sourceName(r.source) : null, r.country, r.device].filter(Boolean).join(" · ");
+          const when = new Date(r.ts).toISOString();
+          return '<li><time datetime="' + esc(when) + '">' + esc(ago(when)) + "</time><div><b>" + esc(what) + "</b>" + (bits ? " · " + esc(bits) : "") + "<small>" + esc(where) + "</small></div></li>";
+        }).join("") + "</ul>"
+      : '<p class="empty">Nothing yet. Open nustarent.com and tap around to test it.</p>');
+
+    show(html);
+    updated.textContent = "Last " + d.days + " days · updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  };
+
+  const load = async () => {
+    document.querySelectorAll(".range button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.days) === days)));
+    if (!key) {
+      updated.textContent = "";
+      show('<div class="msg"><b>This page needs your private link.</b><p>Open the stats link you saved. It ends with a # and a long code.</p></div>');
+      return;
+    }
+    updated.textContent = "Loading…";
+    try {
+      const r = await fetch("/api/stats", {
+        method: "POST",
+        cache: "no-store",
+        body: JSON.stringify({ key, days, tz: new Date().getTimezoneOffset() })
+      });
+      if (r.status === 401 || r.status === 403) throw new Error("key");
+      if (!r.ok) throw new Error("down");
+      render(await r.json());
+    } catch (e) {
+      updated.textContent = "";
+      show(e.message === "key"
+        ? '<div class="msg"><b>That link doesn\u2019t work.</b><p>Use the full stats link, including everything after the #.</p></div>'
+        : '<div class="msg"><b>Couldn\u2019t load the stats.</b><p>Check your connection and tap Refresh.</p></div>');
+    }
+  };
+
+  document.querySelectorAll(".range button").forEach((b) => b.addEventListener("click", () => {
+    days = Number(b.dataset.days);
+    try { localStorage.setItem("hq-days", String(days)); } catch (e) {}
+    load();
+  }));
+  document.getElementById("refresh").addEventListener("click", load);
+  window.addEventListener("hashchange", () => location.reload());
+  load();
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /nustar-dashboard.html
+Allow: /
 
 Sitemap: https://nustarent.com/sitemap.xml
