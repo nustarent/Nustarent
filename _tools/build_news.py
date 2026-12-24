@@ -96,7 +96,7 @@ def head(title, desc, url, depth, page, event, image=None, extra="", ads=True):
 <link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
 <link rel="preload" href="{p}assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}assets/site.css?v=ada9651f">
+<link rel="stylesheet" href="{p}assets/site.css?v=3fd984c4">
 {NEWS_CSS}
 {extra}{ADS + chr(10) if ads else ''}</head>
 <body data-page="{page}" data-event="{event}">
@@ -105,6 +105,7 @@ def head(title, desc, url, depth, page, event, image=None, extra="", ads=True):
 <a class="brand" href="{p}index.html" aria-label="NUSTAR home"><img src="{p}img/nustar-wordmark-tight.svg" alt="NUSTAR" width="1706" height="445"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">{NAV_ICON}</button>
 <nav class="nav-links" id="nav-links" aria-label="Main">
+<a href="{p}index.html#shows" data-until="2027-01-14">Shows</a>
 <a href="{p}index.html#artists">Artists</a>
 <a href="{p}index.html#music">Music</a>
 <a href="{p}news/" aria-current="page">News</a>
@@ -132,7 +133,7 @@ def foot(depth):
 <div class="foot-base"><span>&copy; 2026 NUSTAR Entertainment · New Jersey · Est. 2025</span><span>All music protected under copyright. <a href="{p}privacy.html">Privacy</a></span></div>
 </div>
 </footer>
-<script src="{p}assets/site.js?v=09a04574" defer></script>
+<script src="{p}assets/site.js?v=75f2229a" defer></script>
 </body>
 </html>
 """

@@ -171,6 +171,10 @@
   });
 
 
+  /* anything marked data-until goes away after that date (show slide, its tab, the Shows link) */
+  document.querySelectorAll("[data-until]").forEach((el) => {
+    if (new Date(el.dataset.until + "T23:59:59") < new Date()) el.remove();
+  });
   /* shows: drop anything after its date */
   document.querySelectorAll(".show[data-date]").forEach((el) => {
     if (new Date(el.dataset.date + "T23:59:59") < new Date()) el.remove();
