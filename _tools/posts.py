@@ -6,7 +6,8 @@ A = "../artists/"
 SPOTIFY_TPEAHA = "https://open.spotify.com/album/5AJIMCex6a9HaoyMibS0a2"
 APPLE_TPEAHA = "https://music.apple.com/us/album/the-party-ended-an-hour-ago/6832277132"
 IG = "https://www.instagram.com/nustar.ent"
-SOUNDCHECK = "https://soundchecknyc.eventbrite.com/?aff=RebbecaBeecham"  # Rebecca's ticket link
+TIX_REBECCA = "https://soundchecknyc.eventbrite.com/?aff=RebbecaBeecham"  # misspelled on purpose, that is how they made it
+TIX_WACKO = "https://SoundCheckNYC.eventbrite.com/?aff=WackoProphet"
 
 SPOTIFY_LAF = "https://open.spotify.com/album/094GEjFluHQZB1Lk5jZR8N"
 APPLE_LAF = "https://music.apple.com/us/album/lafayette/1848340332"
@@ -152,7 +153,7 @@ POSTS = [
                     "**When:** Thursday, January 14, 2027. Show starts at 7.",
                     f"**Who from NUSTAR:** [Wacko Prophet]({A}wacko-prophet.html) and [Rebecca Beecham]({A}rebecca-beecham.html), possibly [Kid Wcked]({A}kid-wcked.html) too (we're working on that)",
                     "**Age:** 21+",
-                    f"**Tickets:** [Get them on Eventbrite]({SOUNDCHECK}).",
+                    f"**Tickets:** [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO})",
                     f"**Questions:** DM us on Instagram [@nustar.ent]({IG})"]},
             "Sound Check: NYC is a showcase with a lineup of artists, each doing a short set. It's a good night to hear a lot of new music in one place, and it's right by Penn Station, so it's an easy train ride from Jersey.",
             "Rebecca is a singer and songwriter from Delran. If you've heard CHASING HOPES & DREAMS or Homesick, you already know. She's been singing since she was a kid, from church to talent shows to karaoke nights, and now she's bringing it to the city.",
@@ -240,7 +241,7 @@ POSTS = [
         "image": "wacko-prophet-1.jpg", "image_alt": "Wacko Prophet at the mic", "image_pos": "50% 30%",
         "body": [
             "2027 is the year we've been building toward. Here's what's coming, as of right now.",
-            f"**January 14: Sound Check: NYC.** Wacko Prophet and Rebecca Beecham live at Tara Mor in Manhattan. Show starts at 7. Kid Wcked might be on it too. [Tickets are on Eventbrite]({SOUNDCHECK}).",
+            f"**January 14: Sound Check: NYC.** Wacko Prophet and Rebecca Beecham live at Tara Mor in Manhattan. Show starts at 7. Kid Wcked might be on it too. Tickets: [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO}).",
             "**January 17: UNISEX sessions start.** Nate goes into Lakehouse in Asbury Park to start recording his next album.",
             "**UNISEX.** The plan is singles first. We get the first songs recorded, mixed and out, then we finish the rest of the album. No date yet, and we're not giving one until it's real. But it's moving.",
             f"**Rebecca's debut EP.** [Rebecca]({A}rebecca-beecham.html) has seven singles out, and 2027 is when her first EP drops. She's been working on it, and we'll share more when it's close.",
