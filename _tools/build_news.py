@@ -99,7 +99,7 @@ def head(title, desc, url, depth, page, event, image=None, extra="", ads=True):
 <link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
 <link rel="preload" href="{p}assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}assets/site.css?v=1224news">
+<link rel="stylesheet" href="{p}assets/site.css?v=1225a">
 {NEWS_CSS}
 {extra}{ADS + chr(10) if ads else ''}</head>
 <body data-page="{page}" data-event="{event}">
