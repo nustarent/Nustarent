@@ -1,5 +1,6 @@
 # NUSTAR news posts. Each post goes live on its "date" (New York time).
-# Blocks: a string is a paragraph; {"ol": [...]} / {"ul": [...]} are lists.
+# Blocks: a string is a paragraph; {"h": "..."} is a subheading; {"ol": [...]} / {"ul": [...]} are lists.
+# Optional: "card" is the short line on the homepage (falls back to description), "modified" is the last edit date.
 # Inline: **bold**, [text](link). Sign-off "Wyo, NUSTAR" is added automatically.
 
 A = "../artists/"
@@ -11,6 +12,7 @@ TIX_WACKO = "https://SoundCheckNYC.eventbrite.com/?aff=WackoProphet"
 
 SPOTIFY_LAF = "https://open.spotify.com/album/094GEjFluHQZB1Lk5jZR8N"
 APPLE_LAF = "https://music.apple.com/us/album/lafayette/1848340332"
+ALAN_MAX = "https://open.spotify.com/artist/4OVGNBPR9zKzQRLRj98AHY"
 
 POSTS = [
     {
@@ -64,7 +66,7 @@ POSTS = [
     {
         "slug": "whos-on-lafayette",
         "title": "Who's on LAFAYETTE",
-        "date": "2026-12-15",
+        "date": "2026-12-15", "modified": "2026-12-24",
         "description": "Every song on Wacko Prophet's LAFAYETTE and who's featured on it: Rebecca Beecham, Kid Wcked, Kvng Henry, ARA and more, plus the 2025 run around the album.",
         "image": "cover-lafayette.jpg", "image_alt": "LAFAYETTE cover", "image_pos": "50% 50%",
         "image_kind": "cover",
@@ -95,7 +97,8 @@ POSTS = [
                     "**s a s k w a c h** (November 25). A single.",
                     "**k w a m ë** (December 8). Two songs."]},
             "That's a lot for anybody, let alone someone producing almost everything himself.",
-            "I'm on two of these songs myself. 103.7 FM is an interlude, and ULTRABEAM is the one where I actually rap. I'll get into that in another post lol.",
+            "If you ask me which song was the hardest to finish, I'm saying all of them. We were in a rush and we had to get it done. NEW EGYPT went first to build some hype, and when it dropped we were all excited. After that album I told Nate to never promise anybody a date again.",
+            "I'm on two of these songs myself. 103.7 FM is an interlude, and that's me talking like a radio DJ. ULTRABEAM wasn't supposed to be me at all. We had a rapper lined up, it fell through, and we were short on time, so I rapped it myself. Ngl, I hate hearing myself on a song. I might be on the next album anyways lol.",
             "Want every writer and voice on every song? The full credits are on the [LAFAYETTE page](../releases/lafayette.html).",
             "Want it on your shelf? LAFAYETTE is on vinyl through [Elasticstage](https://elasticstage.com/wackoprophet/releases/lafayette-album).",
             f"Stream it on [Spotify]({SPOTIFY_LAF}) and [Apple Music]({APPLE_LAF}).",
@@ -125,6 +128,7 @@ POSTS = [
         "title": "Catch Wacko Prophet and Rebecca Beecham at Sound Check: NYC",
         "date": "2026-12-17",
         "description": "January 14, 2027: Wacko Prophet and Rebecca Beecham perform at Sound Check: NYC at Tara Mor, near Penn Station. Doors at 7, show at 8.",
+        "card": "January 14 at Tara Mor, near Penn Station. Doors at 7, show at 8.",
         "image": "wacko-prophet-2.jpg", "image_alt": "Wacko Prophet in front of a boombox mural", "image_pos": "50% 65%",
         "body": [
             "January 14, Nate and Rebecca will be in New York. Here's the info:",
@@ -150,14 +154,16 @@ POSTS = [
     {
         "slug": "finding-our-studio",
         "title": "Finding our studio",
-        "date": "2026-12-20",
+        "date": "2026-12-20", "modified": "2026-12-24",
         "description": "From the Brookdale studio to Dumblit in Eatontown to Lakehouse in Asbury Park: how NUSTAR found a studio, and the lessons that came with it.",
+        "card": "From the Brookdale studio to Dumblit in Eatontown to Lakehouse in Asbury Park, and what we learned on the way.",
         "image": "founders-3.jpg", "image_alt": "Wyolkens and Wacko Prophet", "image_pos": "50% 35%",
         "credit": "Photo by Rayden.",
         "body": [
             "Ngl, finding a studio took us way longer than it should have.",
             "Back in 2023, me and Nate started out at the Brookdale studio. There was a Mac and a bunch of audio equipment, but let's be real, we didn't know how any of it worked. We didn't have the right tools either. We were basically stuck. Not getting anything done.",
-            "So in 2025 I said yk what, let's just hire someone or book real studio sessions. We went on Google and found **Dumblit**, a small blue house in Eatontown. The first session was four hours, and we barely got any work done because Nate's friends took up the whole time goofing around lol. We still booked another one, and that one went well. That's where **LAFAYETTE** got made.",
+            "So in 2025 I said yk what, let's just hire someone or book real studio sessions. We went on Google and found **Dumblit**, a small blue house in Eatontown. The first session was four hours, and we barely got any work done because Nate's friends took up the whole time goofing around lol. We still booked another one, and that's where **LAFAYETTE** got made.",
+            "The next session was way better. Nate's friends weren't there, so he could actually lock in. When he's in the booth, he's determined. He just wants to get it done. Me, I'd have The Truman Show on, not even really watching it, just giving him space. You can't be hovering over somebody while they record. That just makes them nervous.",
             "A year goes by and we're cooking up **UNISEX**, Nate's next album. Things were going fine until they weren't. Our setup at the time didn't work out, and we lost a lot of time. I'm not going to get into all that. The lesson is what matters: never work with unreliable people. It wastes your time and it holds up the music.",
             "So we started looking again. This time we wanted somewhere close to me and Nate, somewhere in Monmouth County, with people who actually answer the phone. Most of the \"studios\" we found were just someone's house. No shade to home studios, plenty of great music gets made in a bedroom. But that's not what we needed for this album.",
             "We had a meeting set up with one engineer, and the day of, he called and said he threw his back out. Like what. Back to square one.",
@@ -166,6 +172,36 @@ POSTS = [
             "The first UNISEX session is January 17, 2027. Nate's going in with a plan: get the first singles done right, put them out, then finish the rest of the album. If you've been waiting on UNISEX, this is the step that gets it moving.",
             "Looking back, every studio taught us something. Brookdale taught us we needed help. Dumblit showed us what a real session feels like, even with Nate's friends in the room. The last year taught us to only work with people who show up. And Lakehouse is where we're putting all of that to use.",
             "If you're an artist going through the same thing, I'm writing up everything we learned about picking a studio, so you don't have to learn it the hard way. We'll also post updates from the studio once things get going.",
+        ],
+    },
+    {
+        "slug": "why-we-switched-distributors",
+        "title": "Why we switched distributors",
+        "date": "2026-12-24",
+        "description": "Why NUSTAR went from CD Baby to Amuse, what went wrong with the LAFAYETTE release, and what to check before you pick a music distributor.",
+        "card": "CD Baby was slow, LAFAYETTE got to Spotify but not Apple Music, and a friend in Sweden put us on to Amuse.",
+        "image": "wyolkens-1.jpg", "image_alt": "Wyolkens", "image_pos": "50% 6%",
+        "credit": "Photo by Rayden.",
+        "body": [
+            "Ngl, when we put out our first single, I knew nothing about distributors. I just knew we had music and it needed to get on Spotify and Apple Music.",
+            "If you're new to this, a distributor is the company that sends your songs to the streaming apps. You can't just upload to Spotify yourself. So you pick one, and that one decision can mess up your whole release if it goes wrong.",
+            {"h": "Why we started with CD Baby"},
+            "We went with CD Baby first, and it came down to money. It was pay per release, so I didn't have to pay every year. We were just starting out, so that made sense. **NEW EGYPT** was our first single, and we were all hyped when it dropped.",
+            {"h": "What went wrong"},
+            "Then came **LAFAYETTE**. We wanted it out October 24, 2025, and we were already in a rush. The problem was speed. Getting music up was slow, and that's the last thing you want with a date coming up. LAFAYETTE got delivered to Spotify but not Apple Music.",
+            "That was our experience. Yours might be different. But for us, it didn't match what we signed up for.",
+            {"h": "How we ended up on Amuse"},
+            f"I've got a friend named [**ALAN MAX**]({ALAN_MAX}). He's a DJ and producer from Sweden, and he's a busy man. I hit him up like yo, my friend's trying to put out music, what's a good distributor? He said Amuse. Amuse is from Sweden too, so it makes sense that he knew about it.",
+            f"So we went with Amuse. Shout out to [ALAN MAX]({ALAN_MAX}) for that one. He probably won't see this, but it's the thought that counts lol.",
+            {"h": "Let's be real about support"},
+            "Switching didn't fix everything. **Distributor support sucks.** I'm not calling out one company, because it's been like that everywhere we've tried. When something goes wrong with your release, don't expect anybody to come save you the day before it drops. You have to stay on top of it yourself.",
+            {"h": "What I'd tell you before you pick one"},
+            {"ul": ["**Look at how you pay.** Per release and yearly are two different things. Think about how much music you're really putting out.",
+                    "**Upload early.** Don't do what we did and cut it close.",
+                    "**Check every app yourself.** Being on Spotify doesn't mean you're on Apple Music.",
+                    "**Don't announce a date until it's locked in.** I told Nate the same thing after LAFAYETTE.",
+                    "**Ask somebody who already does it.** One text to a friend helped me more than anything else."]},
+            f"If you've been through this too, tell us which distributor you use on Instagram [@nustar.ent]({IG}).",
         ],
     },
     {

@@ -36,6 +36,8 @@ def inline(s):
 
 def block(b):
     if isinstance(b, dict):
+        if "h" in b:
+            return f"<h2 class=\"story-h\">{inline(b['h'])}</h2>"
         tag = "ol" if "ol" in b else "ul"
         return f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in b[tag]) + f"</{tag}>"
     return f"<p>{inline(b)}</p>"
@@ -69,6 +71,7 @@ NEWS_CSS = """<style>
 .story ol,.story ul{font-size:19px;line-height:1.75;color:var(--ink2);margin:0 0 22px;padding-left:1.3em}
 .story li{margin:0 0 10px}
 .story li strong{color:var(--ink)}
+.story .story-h{font-size:clamp(23px,2.6vw,30px);font-stretch:118%;letter-spacing:-.015em;line-height:1.15;margin:40px 0 14px;color:var(--ink)}
 .news-cover{max-width:520px;margin:40px 0}
 .news-cover img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .news-card .news-cover{margin:0 0 20px;max-width:none}
@@ -96,7 +99,7 @@ def head(title, desc, url, depth, page, event, image=None, extra="", ads=True):
 <link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
 <link rel="preload" href="{p}assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}assets/site.css?v=3fd984c4">
+<link rel="stylesheet" href="{p}assets/site.css?v=1224news">
 {NEWS_CSS}
 {extra}{ADS + chr(10) if ads else ''}</head>
 <body data-page="{page}" data-event="{event}">
@@ -151,7 +154,7 @@ def build_post(post):
     url = f"{SITE}/news/{post['slug']}.html"
     ld = {
         "@context": "https://schema.org", "@type": "BlogPosting",
-        "headline": post["title"], "datePublished": post["date"], "dateModified": post["date"],
+        "headline": post["title"], "datePublished": post["date"], "dateModified": post.get("modified", post["date"]),
         "author": {"@type": "Person", "name": "Wyolkens"},
         "publisher": {"@type": "Organization", "name": "NUSTAR Entertainment", "url": SITE},
         "image": f"{SITE}/img/{post['image']}", "mainEntityOfPage": url,
@@ -225,12 +228,43 @@ def patch_existing():
         f.write_text(s, encoding="utf-8")
 
 
+def patch_home(posts):
+    """Fill the homepage's Latest news section with the three newest posts."""
+    f = REPO / "index.html"
+    s = f.read_text(encoding="utf-8")
+    newest = sorted(posts, key=lambda p: (p["date"], posts.index(p)), reverse=True)[:3]
+    cards = "\n".join(f"""<a class="ncard" href="news/{p['slug']}.html">
+<div class="ph"><img src="img/{p['image']}" alt="{html.escape(p['image_alt'])}" style="object-position:{p['image_pos']}" loading="lazy" decoding="async"></div>
+<p class="ncard-d"><time datetime="{p['date']}">{nice_date(p['date'])}</time></p>
+<h3>{html.escape(p['title'])}</h3>
+<p class="ncard-x">{html.escape(curly(p.get('card', p['description'])), quote=False)}</p>
+<span class="link">Read it</span>
+</a>""" for p in newest)
+    section = f"""<section class="band" id="news" aria-labelledby="news-h" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><h2 class="h2" id="news-h">Latest news</h2><a class="link" href="news/">All news</a></div>
+<div class="ngrid">
+{cards}
+</div>
+</div>
+</section>
+"""
+    s, n = re.subn(r"(<!-- latest-news:start[^>]*-->\n).*?(<!-- latest-news:end -->)",
+                   lambda m: m.group(1) + section + m.group(2), s, flags=re.S)
+    if n != 1:
+        print("WARN homepage news markers", n)
+    f.write_text(s, encoding="utf-8")
+
+
 def patch_sitemap(posts):
     f = REPO / "sitemap.xml"
     s = f.read_text(encoding="utf-8")
     latest = max(p["date"] for p in posts)
     s = re.sub(re.escape(f"{SITE}/news/</loc>") + r"<lastmod>[^<]+", f"{SITE}/news/</loc><lastmod>{latest}", s)
     add = [(f"{SITE}/news/", latest)] + [(f"{SITE}/news/{p['slug']}.html", p["date"]) for p in posts]
+    changed = [(f"{SITE}/news/{p['slug']}.html", p.get("modified", p["date"])) for p in posts] + [(f"{SITE}/", latest)]
+    for u, d in changed:
+        s = re.sub(re.escape(f"<loc>{u}</loc>") + r"<lastmod>[^<]+", f"<loc>{u}</loc><lastmod>{d}", s)
     lines = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in add if f"<loc>{u}</loc>" not in s)
     s = s.replace("</urlset>", lines + "</urlset>")
     f.write_text(s, encoding="utf-8")
@@ -241,5 +275,6 @@ if __name__ == "__main__":
         build_post(post)
     build_index(POSTS)
     patch_existing()
+    patch_home(POSTS)
     patch_sitemap(POSTS)
     print("built", len(POSTS), "of", len(ALL_POSTS), "posts for", TODAY)
