@@ -113,7 +113,7 @@ def head(title, desc, url, depth, page, event, image=None, extra="", ads=True):
 <a href="{p}index.html#music">Music</a>
 <a href="{p}news/" aria-current="page">News</a>
 <a href="{p}index.html#merch">Merch</a>
-<a href="{p}index.html#about">About</a>
+<a href="{p}about.html">About</a>
 <a class="btn-line" href="{p}index.html#contact">Booking</a>
 </nav>
 </div>
@@ -129,7 +129,7 @@ def foot(depth):
 <a href="{p}index.html" aria-label="NUSTAR home"><img src="{p}img/nustar-wordmark-tight.svg" alt="NUSTAR" width="1706" height="445"></a>
 <div class="foot-cols">
 <div><b>Artists</b><a href="{p}artists/wacko-prophet.html">Wacko Prophet</a><a href="{p}artists/rebecca-beecham.html">Rebecca Beecham</a><a href="{p}artists/kid-wcked.html">Kid Wcked</a><a href="{p}artists/kvng-henry.html">Kvng Henry</a></div>
-<div><b>Label</b><a href="{p}index.html#music">Music</a><a href="{p}news/">News</a><a href="{p}index.html#merch">Merch</a><a href="{p}index.html#about">About</a><a href="{p}index.html#team">Team</a><a href="{p}news/how-nustar-started.html">How it started</a></div>
+<div><b>Label</b><a href="{p}index.html#music">Music</a><a href="{p}news/">News</a><a href="{p}index.html#merch">Merch</a><a href="{p}about.html">About</a><a href="{p}index.html#team">Team</a><a href="{p}news/how-nustar-started.html">How it started</a></div>
 <div><b>Follow</b><a href="https://www.instagram.com/nustar.ent">Instagram @nustar.ent</a><a href="https://www.tiktok.com/@nustarent">TikTok @nustarent</a><a href="{p}index.html#contact">Booking</a></div>
 </div>
 </div>
