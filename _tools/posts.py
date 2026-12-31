@@ -8,6 +8,7 @@ SPOTIFY_TPEAHA = "https://open.spotify.com/album/5AJIMCex6a9HaoyMibS0a2"
 APPLE_TPEAHA = "https://music.apple.com/us/album/the-party-ended-an-hour-ago/6832277132"
 IG = "https://www.instagram.com/nustar.ent"
 TIX_REBECCA = "https://soundchecknyc.eventbrite.com/?aff=RebbecaBeecham"  # misspelled on purpose, that is how they made it
+TIX_KID = "https://soundchecknyc.eventbrite.com/?aff=KidWcked"
 TIX_WACKO = "https://SoundCheckNYC.eventbrite.com/?aff=WackoProphet"
 
 SPOTIFY_LAF = "https://open.spotify.com/album/094GEjFluHQZB1Lk5jZR8N"
@@ -124,24 +125,24 @@ POSTS = [
     },
     {
         "slug": "sound-check-nyc",
-        "title": "Catch Wacko Prophet and Rebecca Beecham at Sound Check: NYC",
-        "date": "2026-12-17", "modified": "2026-12-25",
-        "description": "January 14, 2027: Wacko Prophet and Rebecca Beecham perform at Sound Check: NYC at Tara Mor, near Penn Station. Doors at 7, show at 8.",
+        "title": "Catch Kid Wcked, Rebecca Beecham and Wacko Prophet at Sound Check: NYC",
+        "date": "2026-12-17", "modified": "2026-12-31",
+        "description": "January 14, 2027: Kid Wcked, Rebecca Beecham and Wacko Prophet perform at Sound Check: NYC at Tara Mor, near Penn Station. Doors at 7, show at 8.",
         "card": "January 14 at Tara Mor, near Penn Station. Doors at 7, show at 8.",
         "image": "wacko-prophet-2.jpg", "image_alt": "Wacko Prophet in front of a boombox mural", "image_pos": "50% 65%",
         "body": [
-            "January 14, Nate and Rebecca will be in New York. Here's the info:",
+            "January 14, Kid Wcked, Rebecca and Nate will be in New York. Here's the info:",
             {"ul": ["**What:** Sound Check: NYC, a showcase put on by Son Of A Gun Entertainment",
                     "**Where:** Tara Mor, near Penn Station in Manhattan",
                     "**When:** Thursday, January 14, 2027. Doors at 7, show at 8.",
-                    f"**Who from NUSTAR:** [Wacko Prophet]({A}wacko-prophet.html) and [Rebecca Beecham]({A}rebecca-beecham.html), possibly [Kid Wcked]({A}kid-wcked.html) too (we're working on that)",
+                    f"**Who from NUSTAR:** [Kid Wcked]({A}kid-wcked.html), [Rebecca Beecham]({A}rebecca-beecham.html) and [Wacko Prophet]({A}wacko-prophet.html)",
                     "**Age:** 21+",
-                    f"**Tickets:** [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO})",
+                    f"**Tickets:** [Kid Wcked's link]({TIX_KID}), [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO})",
                     f"**Questions:** DM us on Instagram [@nustar.ent]({IG})"]},
             "Sound Check: NYC is a showcase with a lineup of artists, each doing a short set. It's a good night to hear a lot of new music in one place, and it's right by Penn Station, so it's an easy train ride from Jersey.",
             "If you've heard Rebecca's CHASING HOPES & DREAMS or Homesick, you already know. She's been singing since she was a kid, from church to talent shows to karaoke nights, and now she's bringing it to the city.",
             "Nate is Wacko Prophet: rapper, producer, and my co-founder. His next album, UNISEX, is in the works. If you want to see him before the new music drops, this is the time.",
-            "We might have Kid Wcked on the lineup too. He loves performing and he's been wanting to get on more stages around NJ, NY and PA. We'll update this post once it's confirmed.",
+            "Kid Wcked is confirmed too. He loves performing and he's been wanting to get on more stages around NJ, NY and PA.",
             "A few things to know before you go:",
             {"ul": ["It's 21+, so bring your ID.",
                     "Get there early. With a full lineup, set times can move.",
@@ -220,7 +221,7 @@ POSTS = [
             "**Online.** We started the NUSTAR TikTok, posted spotlights on the artists, and relaunched nustarent.com in December with a page for every artist and their answers in their own words. Now there's this news page too.",
             "**The QR cards.** We turned Nate's Linktree into a hub for the whole roster and printed a stack of cards with a QR code to it, so anyone we meet can find every NUSTAR artist in one scan.",
             "**LAFAYETTE turned one.** October 24 made it a year since Nate's album came out.",
-            "**New York.** Rebecca and Nate are booked for Sound Check: NYC on January 14, 2027.",
+            "**New York.** Kid Wcked, Rebecca and Nate are booked for Sound Check: NYC on January 14, 2027.",
             "**What we learned.** The artists who show up for you are the ones you build with, and everybody on this roster showed up.",
             "Thank you to everyone who streamed, shared, came through to a session, or just believed in what we're doing. Shout out to Rayden for the photos.",
             "2027, we're cooking.",
@@ -234,7 +235,7 @@ POSTS = [
         "image": "wacko-prophet-1.jpg", "image_alt": "Wacko Prophet at the mic", "image_pos": "50% 30%",
         "body": [
             "2027 is the year we've been building toward. Here's what's coming, as of right now.",
-            f"**January 14: Sound Check: NYC.** Wacko Prophet and Rebecca Beecham live at Tara Mor in Manhattan. Doors at 7, show at 8. Kid Wcked might be on it too. Tickets: [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO}).",
+            f"**January 14: Sound Check: NYC.** Kid Wcked, Rebecca Beecham and Wacko Prophet live at Tara Mor in Manhattan. Doors at 7, show at 8. Tickets: [Kid Wcked's link]({TIX_KID}), [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO}).",
             "**UNISEX.** Nate's next album is in the works. No date yet, and we're not giving one until it's real.",
             f"**Rebecca's debut EP.** [Rebecca]({A}rebecca-beecham.html) has seven singles out, and her first EP is in the works. We'll share more when it's ready.",
             f"**Kid Wcked's Doors.** [His]({A}kid-wcked.html) fourth album is in the works. He describes it as an introspective look at things he hasn't addressed yet.",
