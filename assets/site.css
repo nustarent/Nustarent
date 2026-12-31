@@ -319,6 +319,8 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1;text-wrap:balance}
 .show-date b{font-size:clamp(44px,5vw,60px);font-stretch:125%;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
 .show-t{font-weight:750;font-size:clamp(20px,2vw,24px);font-stretch:112%;line-height:1.15}
 .show-m{color:var(--ink2);margin-top:4px}
+.maplink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.maplink:hover{color:var(--steel2)}
 .show-who{margin-top:10px;font-size:14px;color:var(--steel)}
 .show-who a:hover{color:var(--steel2)}
 .show-cta{min-height:48px}

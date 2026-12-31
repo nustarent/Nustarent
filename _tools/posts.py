@@ -8,6 +8,7 @@ SPOTIFY_TPEAHA = "https://open.spotify.com/album/5AJIMCex6a9HaoyMibS0a2"
 APPLE_TPEAHA = "https://music.apple.com/us/album/the-party-ended-an-hour-ago/6832277132"
 IG = "https://www.instagram.com/nustar.ent"
 TIX_REBECCA = "https://soundchecknyc.eventbrite.com/?aff=RebbecaBeecham"  # misspelled on purpose, that is how they made it
+MAP_TARA = "https://www.google.com/maps/search/?api=1&query=Tara+Mor+150+W+30th+St+New+York+NY+10001"
 TIX_KID = "https://soundchecknyc.eventbrite.com/?aff=KidWcked"
 TIX_WACKO = "https://SoundCheckNYC.eventbrite.com/?aff=WackoProphet"
 
@@ -133,7 +134,7 @@ POSTS = [
         "body": [
             "January 14, Kid Wcked, Rebecca and Nate will be in New York. Here's the info:",
             {"ul": ["**What:** Sound Check: NYC, a showcase put on by Son Of A Gun Entertainment",
-                    "**Where:** Tara Mor, near Penn Station in Manhattan",
+                    f"**Where:** [Tara Mor, 150 W 30th St]({MAP_TARA}), near Penn Station in Manhattan",
                     "**When:** Thursday, January 14, 2027. Doors at 7, show at 8.",
                     f"**Who from NUSTAR:** [Kid Wcked]({A}kid-wcked.html), [Rebecca Beecham]({A}rebecca-beecham.html) and [Wacko Prophet]({A}wacko-prophet.html)",
                     "**Age:** 21+",
@@ -235,7 +236,7 @@ POSTS = [
         "image": "wacko-prophet-1.jpg", "image_alt": "Wacko Prophet at the mic", "image_pos": "50% 30%",
         "body": [
             "2027 is the year we've been building toward. Here's what's coming, as of right now.",
-            f"**January 14: Sound Check: NYC.** Kid Wcked, Rebecca Beecham and Wacko Prophet live at Tara Mor in Manhattan. Doors at 7, show at 8. Tickets: [Kid Wcked's link]({TIX_KID}), [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO}).",
+            f"**January 14: Sound Check: NYC.** Kid Wcked, Rebecca Beecham and Wacko Prophet live at [Tara Mor]({MAP_TARA}) in Manhattan. Doors at 7, show at 8. Tickets: [Kid Wcked's link]({TIX_KID}), [Rebecca's link]({TIX_REBECCA}) or [Wacko Prophet's link]({TIX_WACKO}).",
             "**UNISEX.** Nate's next album is in the works. No date yet, and we're not giving one until it's real.",
             f"**Rebecca's debut EP.** [Rebecca]({A}rebecca-beecham.html) has seven singles out, and her first EP is in the works. We'll share more when it's ready.",
             f"**Kid Wcked's Doors.** [His]({A}kid-wcked.html) fourth album is in the works. He describes it as an introspective look at things he hasn't addressed yet.",
